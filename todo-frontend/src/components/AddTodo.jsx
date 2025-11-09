@@ -12,7 +12,7 @@ const AddTodo = ({ refreshTodos }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const API_BASE = process.env.REACT_APP_TODO_SERVICE || "http://localhost:8082";
+  const API_BASE = process.env.REACT_APP_API_URL || "http://localhost:8080";
 
   const handleChange = (e) => {
     setFormData({

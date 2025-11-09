@@ -23,7 +23,8 @@ const Signup = ({ onSwitchToLogin }) => {
     setLoading(true);
 
     try {
-      await axios.post("http://localhost:8081/api/auth/signup", formData);
+      const API_URL = process.env.REACT_APP_API_URL || "http://localhost:8080";
+      await axios.post(`${API_URL}/api/auth/signup`, formData);
       toast.success("Signup successful! Redirecting to login...");
       setTimeout(() => onSwitchToLogin(), 1500);
     } catch (err) {

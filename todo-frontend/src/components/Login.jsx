@@ -17,7 +17,8 @@ const Login = ({ onLoginSuccess, onSwitchToSignup }) => {
     setLoading(true);
 
     try {
-      const res = await axios.post("http://localhost:8081/api/auth/login", formData);
+      const API_URL = process.env.REACT_APP_API_URL || "http://localhost:8080";
+      const res = await axios.post(`${API_URL}/api/auth/login`, formData);
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("username", formData.username);
       toast.success("Login successful! Welcome back!");

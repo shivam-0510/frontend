@@ -10,7 +10,7 @@ const TodoList = () => {
   const [error, setError] = useState("");
   const [editingTodo, setEditingTodo] = useState(null);
   const [showAddForm, setShowAddForm] = useState(false);
-  const API_BASE = process.env.REACT_APP_TODO_SERVICE || "http://localhost:8082";
+  const API_BASE = process.env.REACT_APP_API_URL || "http://localhost:8080";
 
   const fetchTodos = async () => {
     try {
